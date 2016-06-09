@@ -13,7 +13,7 @@ Primero debemos verificar que tecnologia estamos utilizando, en este caso estamo
 
 >@MultipartConfig es utilizado para darle configuraciones a el archivo que se va subir con esta clase. 
 
-Un servlet tiene diferentes metodos que lo hacen funcional, pero para este ejercicio solo utilizaremos doPost para poder correr dos metodos que manejara la contruccion de el nombre de archivo y donde se va direccionar y demas configuraciones; Los dos metodos son ProcessRequest(request, response){} y String getFileName(part){}. No falta decir que ProcessRequest utiliza getFileName para poder continuar con el proceso. 
+Un servlet tiene diferentes metodos que lo hacen funcional, pero para este ejercicio solo utilizaremos doPost para poder correr dos metodos que manejara la contruccion de el nombre de archivo y donde se va direccionar y demas configuraciones; Los dos metodos son `ProcessRequest(request, response){}` y `String getFileName(part){}`. No falta decir que ProcessRequest utiliza getFileName para poder continuar con el proceso. 
 
 
 Primero es crea el servlet que maneja la subida de Archivos.
@@ -32,22 +32,22 @@ La traducion al español de este metodo es obtener Nombre del Documento (Eh hay 
 ## Segundo modificar el archivo web.xml. 
 
 ### Web.Xml:
-Aqui se agregan dos tags <servlet> y <servlet-mapping> donde cada una tiene <servlet-name> ademas de <servlet-class> y <url-pattern> respectivamente, se agregan acontinuacion lo siguiente a cada una de ellas:
+Aqui se agregan dos tags `<servlet>` y `<servlet-mapping>` donde cada una tiene `<servlet-name>` ademas de `<servlet-class>` y `<url-pattern>` respectivamente, se agregan acontinuacion lo siguiente a cada una de ellas:
 
 
-> <servlet-name>nombre que coloco en el tag  @WebServlet</servlet-name>
+> `<servlet-name>nombre que coloco en el tag  @WebServlet</servlet-name>`
 
-> <servlet-class>nombre de la clase del servlet</servlet-class>
+> `<servlet-class>nombre de la clase del servlet</servlet-class>`
 
-> <url-pattern>urlPatterns que coloco en el tag @WebServlet</url-pattern>
+> `<url-pattern>urlPatterns que coloco en el tag @WebServlet</url-pattern>`
 
 
 ## Por ultimo modificar el archvio JSP o HTML que va llamar el servlet, en nuestro caso es CrearAdjuntosTemplate.html
 
 ### CrearAdjuntosTemplate.html:
-Verificamos que tenga el tag <form> para que el llamado funcione correctamente, no funciona en tags <button type= button>, debe ser en el submit de la forma para que sirva el doPost del servlet y en el tag de form modificamos la propiedad action.
+Verificamos que tenga el tag `<form>` para que el llamado funcione correctamente, no funciona en tags `<button type= button>`, debe ser en el submit de la forma para que sirva el doPost del servlet y en el tag de form modificamos la propiedad action.
 
-> <form class="form-horizontal" action="${pageContext.request.contextPath}/upload" method="post" enctype="multipart/form-data">
+> `<form class="form-horizontal" action="${pageContext.request.contextPath}/upload" method="post" enctype="multipart/form-data">`
 
 Se ingrresa ese contextPath mas el url utilizado para el servlet en este caso es upload.  El contextpath puede variar a como este el repositorio construido. Para poder saber como obtener el contextpath correcto pueden ver este tread the stackoverflow donde explican claramente cmo obtener mediante pruebas en localhost y demas.  
 http://stackoverflow.com/questions/11731377/servlet-returns-http-status-404-the-requested-resource-servlet-is-not-availa
